@@ -1,0 +1,40 @@
+import java.util.Scanner;
+
+public class SimpleAIChatbox {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String userInput;
+
+        System.out.println("===== AI Chatbox =====");
+        System.out.println("Type 'exit' to end the chat.\n");
+
+        while (true) {
+            System.out.print("You: ");
+            userInput = scanner.nextLine().trim().toLowerCase();
+
+            if (userInput.equals("exit")) {
+                System.out.println("AI: Goodbye! Have a great day!");
+                break;
+            }
+
+            System.out.println("AI: " + generateResponse(userInput));
+        }
+
+        scanner.close();
+    }
+
+    private static String generateResponse(String input) {
+        if (input.contains("hello") || input.contains("hi")) {
+            return "Hello! How can I help you today?";
+        } else if (input.contains("how are you")) {
+            return "I'm just code, but I'm functioning perfectly!";
+        } else if (input.contains("name")) {
+            return "I'm a simple AI Chatbox created in Java.";
+        } else if (input.contains("time")) {
+            return "I can't fetch real time, but it's always a good time to code!";
+        } else if (input.contains("bye")) {
+            return "Goodbye! Come back anytime.";
+        }
+        return "I'm not sure I understand, but I'm learning!";
+    }
+}
