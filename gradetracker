@@ -1,0 +1,76 @@
+import java.util.*;
+
+public class StudentGradesManager {
+    private static final Scanner scanner = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        ArrayList<String> studentNames = new ArrayList<>();
+        ArrayList<Double> studentScores = new ArrayList<>();
+
+        while (true) {
+            System.out.println("\n===== Student Grades Manager =====");
+            System.out.println("1. Add Student and Score");
+            System.out.println("2. View Summary Report");
+            System.out.println("3. Exit");
+            System.out.print("Choose an option: ");
+
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    addStudent(studentNames, studentScores);
+                    break;
+                case 2:
+                    displaySummary(studentNames, studentScores);
+                    break;
+                case 3:
+                    System.out.println("Exiting program. Goodbye!");
+                    return;
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
+        }
+    }
+
+    private static void addStudent(ArrayList<String> names, ArrayList<Double> scores) {
+        System.out.print("Enter student name: ");
+        String name = scanner.nextLine();
+
+        System.out.print("Enter student score: ");
+        double score = scanner.nextDouble();
+        scanner.nextLine();
+
+        names.add(name);
+        scores.add(score);
+        System.out.println("Student added successfully!");
+    }
+
+    private static void displaySummary(ArrayList<String> names, ArrayList<Double> scores) {
+        if (names.isEmpty()) {
+            System.out.println("No student data available.");
+            return;
+        }
+
+        double total = 0;
+        double highest = scores.get(0);
+        double lowest = scores.get(0);
+
+        for (double score : scores) {
+            total += score;
+            if (score > highest) highest = score;
+            if (score < lowest) lowest = score;
+        }
+
+        double average = total / scores.size();
+
+        System.out.println("\n===== Summary Report =====");
+        for (int i = 0; i < names.size(); i++) {
+            System.out.println((i + 1) + ". " + names.get(i) + " - " + scores.get(i));
+        }
+
+        System.out.println("\nAverage Score: " + average);
+        System.out.println("Highest Score: " + highest);
+        System.out.println("Lowest Score: " + lowest);
+    }
+}
